@@ -1,4 +1,4 @@
-# Image Keeper
+# OS Desk
 
 Self-hosted operating system ISO catalog built with FastAPI, React (Vite), and SQLite.
 

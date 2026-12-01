@@ -1,0 +1,86 @@
+from typing import AsyncGenerator
+
+from openai import OpenAI
+
+from app.config import settings
+from app.llm_settings import current_model
+from app.providers.base import (
+    LLMProvider,
+    RESEARCH_SYSTEM_PROMPT,
+    SUGGEST_SYSTEM_TEMPLATE,
+    format_systems_for_suggest,
+)
+from app.providers.live_sources import LiveResearch
+from app.providers.result import emit_research_result, sse
+
+
+class OpenAIProvider(LLMProvider):
+    def __init__(self):
+        self._client = OpenAI(api_key=settings.openai_api_key)
+        self._model = current_model("openai")
+
+    async def research_stream(self, query: str) -> AsyncGenerator[str, None]:
+        yield sse({"type": "status", "message": f"Researching with {self._model}..."})
+
+        live = LiveResearch(query)
+        async for event in live.stream():
+            yield event
+
+        prompt = f"{RESEARCH_SYSTEM_PROMPT}\n\n{live.user_content}"
+        final_text = ""
+        try:
+            response = self._client.responses.create(
+                model=self._model,
+                tools=[{"type": "web_search_preview"}],
+                input=prompt,
+            )
+            final_text = response.output_text or ""
+        except Exception:
+            yield sse({
+                "type": "status",
+                "message": "Provider web search unavailable; using the pages we already fetched.",
+            })
+            completion = self._client.chat.completions.create(
+                model=self._model,
+                messages=[
+                    {"role": "system", "content": RESEARCH_SYSTEM_PROMPT},
+                    {"role": "user", "content": live.user_content},
+                ],
+                max_tokens=4096,
+            )
+            final_text = completion.choices[0].message.content or ""
+
+        for chunk in emit_research_result(
+            final_text,
+            query,
+            search_hits=live.hits,
+            image_candidates=live.images,
+        ):
+            yield chunk
+
+    async def suggest_stream(self, description: str, systems: list) -> AsyncGenerator[str, None]:
+        if not systems:
+            yield sse({"type": "text", "content": "Your catalog is empty! Add some operating systems first using the **Add OS** page."})
+            yield "data: [DONE]\n\n"
+            return
+
+        system = SUGGEST_SYSTEM_TEMPLATE.format(systems_list=format_systems_for_suggest(systems))
+
+        try:
+            stream = self._client.chat.completions.create(
+                model=self._model,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": description},
+                ],
+                max_tokens=2048,
+                stream=True,
+            )
+            for chunk in stream:
+                delta = chunk.choices[0].delta.content
+                if delta:
+                    yield sse({"type": "text", "content": delta})
+        except Exception as e:
+            yield sse({"type": "error", "message": f"OpenAI error: {str(e)}"})
+
+        yield "data: [DONE]\n\n"
