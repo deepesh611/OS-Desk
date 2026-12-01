@@ -224,7 +224,7 @@ export async function exportCatalogZip(): Promise<void> {
   const blob = await res.blob()
   const disposition = res.headers.get('Content-Disposition') || ''
   const match = disposition.match(/filename="([^"]+)"/)
-  const filename = match?.[1] || 'image-keeper-export.zip'
+  const filename = match?.[1] || 'os-desk-export.zip'
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url

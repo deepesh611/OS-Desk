@@ -445,7 +445,7 @@ def export_catalog(db: Session = Depends(get_db)):
     return StreamingResponse(
         buf,
         media_type="application/zip",
-        headers={"Content-Disposition": f'attachment; filename="image-keeper-{stamp}.zip"'},
+        headers={"Content-Disposition": f'attachment; filename="os-desk-{stamp}.zip"'},
     )
 
 

@@ -46,12 +46,12 @@ docker compose -f docker-compose.yml -f docker-compose.ollama.yml up --build -d
 
 Multi-arch images (`linux/amd64`, `linux/arm64`) are configured to publish via `.github/workflows/docker-publish.yml`:
 
-- `nerdygamer611/image-keeper-backend`
-- `nerdygamer611/image-keeper-frontend`
+- `nerdygamer611/os-desk-backend`
+- `nerdygamer611/os-desk-frontend`
 
 ## Features
 
-- **Browse** (`/`): Search by name or description, filter by category and tag, export (`image-keeper-YYYYMMDD.zip` with `catalog.json` + `media/`), and import `.zip` or `.json` catalogs.
+- **Browse** (`/`): Search by name or description, filter by category and tag, export (`os-desk-YYYYMMDD.zip` with `catalog.json` + `media/`), and import `.zip` or `.json` catalogs.
 - **Add OS** (`/add`): Duplicate check by name or homepage, live web research stream (DuckDuckGo + official page fetch), editable draft with release & ISO tables, and selectable candidate images downloaded on save.
 - **OS Detail** (`/os/:id`): Full OS profile, logo/screenshot uploads, personal notes, re-research with preserved notes/pictures, and manual release creation.
 - **Release Detail** (`/os/:id/releases/:releaseId`): Release notes, hardware/install notes, ISO artifact table, screenshot gallery with manual upload, and release editing.
