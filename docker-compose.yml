@@ -1,9 +1,6 @@
 services:
   backend:
-    build:
-      context: ./backend
-      args:
-        APP_VERSION: ${APP_VERSION:-dev}
+    image: nerdygamer611/os-desk-backend:${APP_VERSION:-latest}
     ports:
       - "8001:8000"
     environment:
@@ -28,10 +25,7 @@ services:
       retries: 3
 
   frontend:
-    build:
-      context: ./frontend
-      args:
-        APP_VERSION: ${APP_VERSION:-dev}
+    image: nerdygamer611/os-desk-frontend:${APP_VERSION:-latest}
     ports:
       - "3000:80"
     environment:

@@ -27,7 +27,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 Start the stack:
 
 ```bash
-docker compose up --build -d
+docker compose up -d
 ```
 
 - Frontend UI: http://localhost:3000
@@ -39,7 +39,7 @@ docker compose up --build -d
 To run an isolated Ollama container alongside the app (automatically pulling `llama3.2:3b` by default):
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.ollama.yml up --build -d
+docker compose -f docker-compose.yml -f docker-compose.ollama.yml up -d
 ```
 
 ## Prebuilt Docker Hub images
