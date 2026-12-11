@@ -26,6 +26,9 @@ importers:
       react-router-dom:
         specifier: ^7.18.3
         version: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      sakura-js:
+        specifier: ^1.2.0
+        version: 1.2.0
     devDependencies:
       '@types/react':
         specifier: ^18.3.5
@@ -951,6 +954,9 @@ packages:
 
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
+
+  sakura-js@1.2.0:
+    resolution: {integrity: sha512-/+7Sz2vzx2zpVESOXtOPaYWByYLa1BfkLgwIUx5uBkdyUinVmVEx0lFceENMDn1ltyjKTHx3Txu5iPIJoA8IXg==}
 
   scheduler@0.23.2:
     resolution: {integrity: sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==}
@@ -2084,6 +2090,8 @@ snapshots:
   run-parallel@1.2.0:
     dependencies:
       queue-microtask: 1.2.3
+
+  sakura-js@1.2.0: {}
 
   scheduler@0.23.2:
     dependencies:

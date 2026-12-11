@@ -2,7 +2,7 @@
 
 Self-hosted operating system ISO catalog built with FastAPI, React (Vite), and SQLite.
 
-Image Keeper tracks operating systems, their release histories, ISO artifact metadata (architecture, edition, filename, size, download URL, SHA-256), and saved logos or screenshots—without downloading or storing bulky ISO binaries.
+OS Desk tracks operating systems, their release histories, ISO artifact metadata (architecture, edition, filename, size, download URL, SHA-256), and saved logos or screenshots—without downloading or storing bulky ISO binaries.
 
 ## Quick start (Docker Compose)
 

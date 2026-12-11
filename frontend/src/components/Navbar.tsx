@@ -27,7 +27,7 @@ export default function Navbar() {
               <Disc3 className="h-[1.05rem] w-[1.05rem] text-white" aria-hidden="true" />
             </span>
             <span className="text-[1.0625rem] font-semibold tracking-[-0.015em] text-white">
-              Image Keeper
+              OS Desk
             </span>
           </NavLink>
           <LlmPicker />

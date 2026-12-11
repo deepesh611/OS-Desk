@@ -74,7 +74,7 @@ After your research narrative, you MUST end your response with this exact JSON b
 
 SUGGEST_SYSTEM_TEMPLATE = """You are an operating system and homelab infrastructure expert.
 
-The user has the following operating systems in their Image Keeper catalog:
+The user has the following operating systems in their OS Desk catalog:
 
 {systems_list}
 

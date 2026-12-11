@@ -16,7 +16,7 @@ logging.basicConfig(
 Base.metadata.create_all(bind=engine)
 ensure_schema()
 
-app = FastAPI(title="Image Keeper API", version=settings.app_version)
+app = FastAPI(title="OS Desk API", version=settings.app_version)
 
 app.add_middleware(
     CORSMiddleware,
@@ -35,7 +35,7 @@ ROOT_HTML = """<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Image Keeper API</title>
+  <title>OS Desk API</title>
   <style>
     :root { color-scheme: dark; }
     body {
@@ -59,7 +59,7 @@ ROOT_HTML = """<!DOCTYPE html>
 </head>
 <body>
   <main>
-    <h1>Image Keeper backend is working</h1>
+    <h1>OS Desk backend is working</h1>
     <p>API is up. Use the app UI, or hit <a href="/health">/health</a>.</p>
     <p style="margin-top:0.75rem;font-family:ui-monospace,monospace;font-size:0.8rem;color:#6b7280">__APP_VERSION__</p>
   </main>
